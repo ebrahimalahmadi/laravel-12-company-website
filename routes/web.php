@@ -44,7 +44,12 @@ Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')-
     Route::get('/contact', 'contact')->name('contact');
 });
 
-
+Route::name('admin.')->prefix('admin')->group(function () {
+    // return view('backend.master');
+    // Route::view('/', 'admin.index')->name('index');
+    // Route::view('/', 'backend.master')->name('index');
+    Route::view('/', 'backend.index')->name('index');
+});
 
 // php artisan make:Controller frontend/HomeController
 // php artisan make:Model frontend/Service --all
@@ -54,4 +59,12 @@ Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')-
 // -=-=
 // -=-= | "js/
 // -=-= | "{{ asset('assets-frontend') }}/js/
+// -=-= | "{{ asset('assets-backend') }}/js/
+// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+
+// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+// -=-=
+// -=-= | "./assets/
+// -=-= | "{{ asset('assets-backend') }}/./assets/
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
