@@ -1,3 +1,17 @@
-<div>
-    <!-- Because you are alive, everything is possible. - Thich Nhat Hanh -->
-</div>
+ <!-- Navbar & Hero Start -->
+ <div class="container-xxl position-relative p-0">
+     <div class="container-xxl bg-primary page-header">
+         <div class="container text-center">
+             <h1 class="text-white animated zoomIn mb-3">{{ $title }}</h1>
+             <nav aria-label="breadcrumb">
+                 <ol class="breadcrumb justify-content-center">
+                     <li class="breadcrumb-item"><a href="{{ url('frontend/') }}" class="text-white" href="#">Home</a>
+                     </li>
+                     <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
+                     <li class="breadcrumb-item text-white active" aria-current="page">{{ $subtitle }}</li>
+                 </ol>
+             </nav>
+         </div>
+     </div>
+ </div>
+ <!-- Navbar & Hero End -->
