@@ -18,25 +18,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__ . '/auth.php';
-
-
-// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
-// assets-front
-// {{ asset('assets-front') }}/
-// {{ asset('assets-frontend') }}/
-
-// "img/
-// "{{ asset('assets-frontend') }}/img/
-
-
-
+// require __DIR__ . '/auth.php';
 
 Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')->group(function () {
-    // Route::get('/frontend', [HomeController::class, 'index']);
-    // Route::get('/frontend/Service', [HomeController::class, 'Service']);
-    // Route::get('/frontend/about', [HomeController::class, 'about']);
-    // Route::get('/frontend/contact', [HomeController::class, 'contact']);    
 
     Route::get('/', 'index');
     Route::get('/service', 'Service')->name('service');
@@ -44,12 +28,15 @@ Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')-
     Route::get('/contact', 'contact')->name('contact');
 });
 
+// ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
 Route::name('admin.')->prefix('admin')->group(function () {
-    // return view('backend.master');
-    // Route::view('/', 'admin.index')->name('index');
-    // Route::view('/', 'backend.master')->name('index');
-    Route::view('/', 'backend.index')->name('index');
+    Route::middleware(['admin.auth'])->group(function () {
+        Route::view('/', 'backend.index')->name('index');
+    });
+
+    require __DIR__ . '/adminAuth.php';
 });
+// ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
 
 // php artisan make:Controller frontend/HomeController
 // php artisan make:Model frontend/Service --all
