@@ -3,6 +3,7 @@
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,8 +29,19 @@ Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')-
     Route::get('/contact', 'contact')->name('contact');
 });
 
+// // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
+// Route::name('admin.')->prefix('admin')->group(function () {
+//     Route::middleware(['admin.auth'])->group(function () {
+//         Route::view('/', 'backend.index')->name('index');
+//     });
+
+//     require __DIR__ . '/adminAuth.php';
+// });
+// // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
+
+
 // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
-Route::name('admin.')->prefix('admin')->group(function () {
+Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])->group(function () {
     Route::middleware(['admin.auth'])->group(function () {
         Route::view('/', 'backend.index')->name('index');
     });
@@ -54,4 +66,10 @@ Route::name('admin.')->prefix('admin')->group(function () {
 // -=-=
 // -=-= | "./assets/
 // -=-= | "{{ asset('assets-backend') }}/./assets/
+// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+
+
+// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+// -=-=  Install & configure mcamara localization  I Using version 2.3 for mcamara laravel-localization
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
