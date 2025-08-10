@@ -4,7 +4,8 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="icon" href="favicon.ico">
-    <title>Tiny Dashboard - @yield('title')</title>
+    {{-- <title>Tiny Dashboard - @yield('title')</title> --}}
+    <title>{{ __('keywords.dashboard') }} - @yield('title')</title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="{{ asset('assets-backend') }}/css/simplebar.css">
     <!-- Fonts CSS -->
