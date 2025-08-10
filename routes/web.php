@@ -74,3 +74,5 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-=  Install & configure mcamara localization  I Using version 2.3 for mcamara laravel-localization
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // {{ __('keywords.welcome') }}
+
+// 

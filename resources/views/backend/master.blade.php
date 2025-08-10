@@ -3,7 +3,9 @@
 
 @include('backend.partials.head')
 
-<body class="vertical  light  ">
+{{-- <body class="vertical  light  "> --}}
+
+<body class="vertical  light  @if (LaravelLocalization::getCurrentLocale() == 'ar') rtl @endif">
     <div class="wrapper">
         <!-- navbar Start -->
         @include('backend.partials.navbar')
