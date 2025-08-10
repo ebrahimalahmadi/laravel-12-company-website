@@ -15,7 +15,7 @@
 </script>
 
 
-
+{{-- ================================================ --}}
 {{-- <li class="nav-item d-flex align-items-center">
      <span class="mr-2 text-muted">Language:</span>
      <select id="inputLang" class="form-control form-control-sm m-0">
@@ -36,6 +36,7 @@
 
 
 
+{{-- ================================================ --}}
 
 {{-- <li class="nav-item d-flex align-items-center">
              <select id="inputLang" class="form-control form-control-sm m-0">
@@ -54,7 +55,7 @@
              });
          </script> --}}
 
-
+{{-- ================================================ --}}
 
 {{-- <li class="nav-item">
              <a class="nav-link text-muted my-2" href="#">
@@ -78,6 +79,7 @@
          </script> --}}
 
 
+{{-- ================================================ --}}
 
 
 {{-- @php
@@ -90,7 +92,7 @@
              </a>
          </li> --}}
 
-
+{{-- ================================================ --}}
 
 
 {{-- <div class="form-group  d-inline-flex">
@@ -101,6 +103,8 @@
              </select>
          </div> --}}
 
+{{-- ================================================ --}}
+
 {{-- @php
              $locale = LaravelLocalization::getCurrentLocale() == 'ar' ? 'en' : 'ar';
          @endphp
@@ -111,6 +115,8 @@
              </a>
          </li> --}}
 
+{{-- ================================================ --}}
+
 {{-- <li class="nav-item">
              <a class="nav-link text-muted my-2"
                  href="{{ LaravelLocalization::getLocalizedURL(LaravelLocalization::getCurrentLocale() == 'ar' ? 'en' : 'ar') }}"
@@ -118,6 +124,8 @@
                  {{ strtoupper(LaravelLocalization::getCurrentLocale() == 'ar' ? 'en' : 'ar') }}
              </a>
          </li> --}}
+
+{{-- ================================================ --}}
 
 {{-- <li class="nav-item">
              <a class="nav-link text-muted my-2" href="#" id="langSwitcher">
@@ -130,7 +138,7 @@
 
 
 
-
+{{-- ================================================ --}}
 
 
 
