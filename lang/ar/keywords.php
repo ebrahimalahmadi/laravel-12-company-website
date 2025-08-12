@@ -12,4 +12,17 @@ return [
     'remember' => 'تذكرنى',
     'login'    => 'تسجيل الدخول',
     'logout'   => 'تسجيل الخروج',
+
+    // Services module
+    'Services_Setup'         => 'اعداد الخدمات',
+    'services'         => 'الخدمات',
+    'title'            => 'العنوان',
+    'icon'             => 'الايقونة',
+    'description'      => 'التفصيل',
+    'add_new_service'  => 'اضافة خدمة جديدة',
+    'show_service'     => 'عرض الخدمة',
+    'edit_service'     => 'تعديل الخدمة',
+    // 
+    'List_service'  => 'قائمة الخدمات',
+
 ];

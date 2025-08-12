@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\backend\ServiceController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -29,21 +30,15 @@ Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')-
     Route::get('/contact', 'contact')->name('contact');
 });
 
-// // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
-// Route::name('admin.')->prefix('admin')->group(function () {
-//     Route::middleware(['admin.auth'])->group(function () {
-//         Route::view('/', 'backend.index')->name('index');
-//     });
-
-//     require __DIR__ . '/adminAuth.php';
-// });
-// // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
-
-
 // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
 Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])->group(function () {
     Route::middleware(['admin.auth'])->group(function () {
         Route::view('/', 'backend.index')->name('index');
+
+        // =================================== SERVICES
+        Route::controller(ServiceController::class)->group(function () {
+            Route::resource('services', ServiceController::class);
+        });
     });
 
     require __DIR__ . '/adminAuth.php';
@@ -74,4 +69,3 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-=  Install & configure mcamara localization  I Using version 2.3 for mcamara laravel-localization
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // {{ __('keywords.welcome') }}
-// 

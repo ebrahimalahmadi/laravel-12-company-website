@@ -27,6 +27,7 @@ return [
     'components'           => 'Components',
 
     // Services module
+    'Services_Setup'         => 'Services Setup',
     'services'         => 'Services',
     'title'            => 'Title',
     'icon'             => 'Icon',
@@ -34,6 +35,8 @@ return [
     'add_new_service'  => 'Add New Service',
     'show_service'     => 'Show Service',
     'edit_service'     => 'Edit Service',
+    // 
+    'List_service'  => 'List Service',
 
     // features module
     'features'         => 'Features',
