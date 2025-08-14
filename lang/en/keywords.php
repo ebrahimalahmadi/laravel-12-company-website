@@ -3,7 +3,7 @@
 return [
     'dashboard' => 'Dashboard',
     'index'     => 'Index',
-    'welcome'   => 'Welcome',
+    'welcome'   => 'Welcome ',
 
     // Login page translations
     'sign_in'  => 'Sign In',
@@ -37,6 +37,8 @@ return [
     'edit_service'     => 'Edit Service',
     // 
     'List_service'  => 'List Service',
+    'Update_service'  => 'Update Service',
+    'Update'  => 'Update',
 
     // features module
     'features'         => 'Features',

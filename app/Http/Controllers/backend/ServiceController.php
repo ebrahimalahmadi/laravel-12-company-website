@@ -15,7 +15,7 @@ class ServiceController extends Controller
     public function index()
     {
         //
-        $Services = Service::paginate(1);
+        $Services = Service::paginate(10);
         // return view('backend.Services.index', get_defined_vars());
         return view('backend.Services.index', compact('Services'));
     }
@@ -35,6 +35,12 @@ class ServiceController extends Controller
     public function store(StoreServiceRequest $request)
     {
         //
+        // dd($request);
+        // dd($request->all());
+
+        $data = $request->validated();
+        $Save_Data = Service::create($data);
+        return to_route('admin.services.index')->with('success', __('keywords.created_successfully'));
     }
 
     /**
@@ -43,6 +49,7 @@ class ServiceController extends Controller
     public function show(Service $service)
     {
         //
+        return view('backend.Services.show', compact('service'));
     }
 
     /**
@@ -51,6 +58,7 @@ class ServiceController extends Controller
     public function edit(Service $service)
     {
         //
+        return view('backend.Services.edit', compact('service'));
     }
 
     /**
@@ -59,6 +67,9 @@ class ServiceController extends Controller
     public function update(UpdateServiceRequest $request, Service $service)
     {
         //
+        $data = $request->validated();
+        $service->update($data);
+        return to_route('admin.services.index')->with('success', __('keywords.updated_successfully'));
     }
 
     /**
@@ -67,5 +78,7 @@ class ServiceController extends Controller
     public function destroy(Service $service)
     {
         //
+        $service->delete();
+        return to_route('admin.services.index')->with('success', __('keywords.deleted_successfully'));
     }
 }

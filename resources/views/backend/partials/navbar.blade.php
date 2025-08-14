@@ -9,9 +9,9 @@
      <ul class="nav">
 
 
-         <li class="nav-item d-flex align-items-center">
+         {{-- <li class="nav-item d-flex align-items-center">
              @include('backend.partials.language')
-         </li>
+         </li> --}}
 
          {{-- @php
              $locale = LaravelLocalization::getCurrentLocale() == 'ar' ? 'en' : 'ar';

@@ -1,3 +1,6 @@
+@php
+    $git_count_Services = App\Models\Service::all();
+@endphp
 @extends('backend.master')
 @section('title', __('keywords.services'))
 
@@ -6,18 +9,16 @@
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-12">
-                {{-- <h2 class="h4 page-title">{{ __('keywords.services') }}</h2> --}}
                 <div class="col ml-auto mb-3">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between mb-3">
                         <h2 class="h5 page-title">{{ __('keywords.services') }}</h2>
 
                         <div class="page-title-right">
-                            <a href="{{ route('admin.services.create') }}" class="btn btn-primary"><span
-                                    class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new') }}</a>
+                            <a href="{{ route('admin.services.create') }}" class="btn btn-primary">
+                                <span class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new') }}
+                            </a>
                         </div>
                     </div>
-
-
                 </div>
                 <div class="card shadow">
                     <div class="card-body">
@@ -29,7 +30,8 @@
                                             <h5 class="mb-0 mr-auto">
                                                 Service list
                                                 <span class="mx-3 circle circle-sm bg-primary">
-                                                    <i class="h5 fe fe-16  text-white mb-0">{{ count($Services) }}</i>
+                                                    <i
+                                                        class="h5 fe fe-16 text-white mb-0">{{ count($git_count_Services) }}</i>
                                                 </span>
                                             </h5>
                                         </div>
@@ -38,9 +40,6 @@
                             </div>
                             <div class="col ml-auto">
                                 <div class="dropdown float-right">
-                                    {{-- <button type="button" class="btn btn-primary" data-toggle="modal"
-                                        data-target="#eventModal"><span class="fe fe-plus fe-16 mr-3"></span>New
-                                        Service</button> --}}
                                     <form class="form-inline mr-auto searchform text-muted">
                                         <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted"
                                             type="search" placeholder="search..." aria-label="Search">
@@ -48,6 +47,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        {{-- جدول الخدمات --}}
                         <table class="table table-hover">
                             <thead>
                                 <tr>
@@ -66,26 +67,28 @@
                                             <td>{{ $Service->title }}</td>
                                             <td>{{ $Service->description }}</td>
                                             <td>
-                                                {{-- <i class="{{ $Service->icon }} fa-2x"></i> --}}
                                                 <i class="fe {{ $Service->icon }} fa-2x"></i>
-                                                {{-- <i class="fa {{ $Service->icon }} fa-2x"></i> --}}
-                                                {{-- <i class="{{ $Service->icon }}"></i> --}}
-                                                {{-- <i class="{{ $Service->icon }}fa-2x"></i> --}}
                                             </td>
-                                            {{-- <td><span class="badge badge-pill badge-warning">Hold</span></td> --}}
                                             <td>
-                                                {{-- <a href="#" class="btn btn-success">
-                                                    <i class="fe  fe-edit fa-2x"></i>
-                                                </a> --}}
-                                                <a href="#" class="btn btn-success btn-sm ">
+                                                <a href="{{ route('admin.services.edit', ['service' => $Service]) }}"
+                                                    class="btn btn-success btn-sm ">
                                                     <i class="fe fe-edit fa-2x"></i>
                                                 </a>
-                                                <a href="#" class="btn btn-primary btn-sm ">
+                                                <a href="{{ route('admin.services.show', ['service' => $Service]) }}"
+                                                    class="btn btn-primary btn-sm ">
                                                     <i class="fe fe-eye fa-2x"></i>
                                                 </a>
-                                                <a href="#" class="btn btn-danger btn-sm ml-1 ">
-                                                    <i class="fe fe-trash-2 fa-2x"></i>
-                                                </a>
+                                                <form
+                                                    action="{{ route('admin.services.destroy', ['service' => $Service]) }}"
+                                                    method="post" class="d-inline-flex"
+                                                    id="deleteForm-{{ $Service->id }}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-sm ml-1"
+                                                        onclick="confirmDelete({{ $Service->id }})">
+                                                        <i class="fe fe-trash-2 fa-2x"></i>
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -95,15 +98,79 @@
                                             <div class="alert alert-danger">{{ __('keywords.no_records_found') }}</div>
                                         </td>
                                     </tr>
-
                                 @endif
                             </tbody>
                         </table>
+
                         {{ $Services->render('pagination::bootstrap-5') }}
                     </div>
                 </div>
-            </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-    </div> <!-- .container-fluid -->
+            </div>
+        </div>
+    </div>
+
+    {{-- تحميل مكتبة SweetAlert2 --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // تأكيد الحذف
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cencel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteForm-' + id).submit();
+                }
+            });
+        }
+
+        // عرض رسالة النجاح بعد الحذف
+        @if (session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'تم بنجاح!',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'حسناً'
+            });
+        @endif
+    </script>
 
 @endsection
+
+
+{{-- <script>
+        // تأكيد الحذف
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: "لن تتمكن من التراجع عن هذه العملية!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'نعم، احذف!',
+                cancelButtonText: 'إلغاء'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteForm-' + id).submit();
+                }
+            });
+        }
+
+        // عرض رسالة النجاح بعد الحذف
+        @if (session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'تم بنجاح!',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'حسناً'
+            });
+        @endif
+    </script> --}}

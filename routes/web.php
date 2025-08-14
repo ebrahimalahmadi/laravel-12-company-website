@@ -22,12 +22,15 @@ Route::middleware('auth')->group(function () {
 
 // require __DIR__ . '/auth.php';
 
-Route::controller(HomeController::class)->name('frontend.')->prefix('frontend')->group(function () {
 
-    Route::get('/', 'index');
-    Route::get('/service', 'Service')->name('service');
-    Route::get('/about', 'about')->name('about');
-    Route::get('/contact', 'contact')->name('contact');
+// frontend
+Route::group(['prefix' => 'frontend', 'as' => 'frontend.'], function () {
+    Route::controller(HomeController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/service', 'Service')->name('service');
+        Route::get('/about', 'about')->name('about');
+        Route::get('/contact', 'contact')->name('contact');
+    });
 });
 
 // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
@@ -63,7 +66,7 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-= | "{{ asset('assets-backend') }}/./assets/
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-
+// SweetAlert
 
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // -=-=  Install & configure mcamara localization  I Using version 2.3 for mcamara laravel-localization

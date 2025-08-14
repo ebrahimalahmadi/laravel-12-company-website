@@ -11,7 +11,7 @@ class StoreServiceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,6 +23,18 @@ class StoreServiceRequest extends FormRequest
     {
         return [
             //
+            'title' => ['required', 'string'],
+            'description' => ['required', 'string'],
+            'icon' => ['required', 'string'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'title' => __("keywords.title"),
+            'icon' => __("keywords.icon"),
+            'description' => __("keywords.description"),
         ];
     }
 }

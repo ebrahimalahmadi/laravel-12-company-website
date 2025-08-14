@@ -11,11 +11,13 @@
                 {{-- <div class="row align-items-center mb-2"> --}}
                 {{-- <div class="row align-items-center mb-4"> --}}
                 {{-- <div class="row align-items-center my-2"> --}}
-                <div class="row align-items-center mb-2">
+                {{-- <div class="row align-items-center mb-2"> --}}
+                <div class="row align-items-center mt-2 mb-4">
                     <div class="col">
-                        <h2 class="h5 page-title">{{ __('keywords.welcome') }}!</h2>
+                        {{-- <h2 class="h5 page-title">{{ __('keywords.welcome') }}!</h2> --}}
+                        <h2 class="h5 page-title">{{ __('keywords.welcome') . Auth::user()->name }}</h2>
                     </div>
-                    <div class="col-auto">
+                    {{-- <div class="col-auto">
                         <form class="form-inline">
                             <div class="form-group d-none d-lg-inline">
                                 <label for="reportrange" class="sr-only">Date Ranges</label>
@@ -30,7 +32,7 @@
                                         class="fe fe-filter fe-16 text-muted"></span></button>
                             </div>
                         </form>
-                    </div>
+                    </div> --}}
                 </div>
                 {{-- <div class="row align-items-center mtb-2">
                     <div class="col">
@@ -137,25 +139,6 @@
                         </div>
                     </div>
                 </div> <!-- end section -->
-                <div class="row align-items-center my-2">
-                    <div class="col-auto ml-auto">
-                        <form class="form-inline">
-                            <div class="form-group">
-                                <label for="reportrange" class="sr-only">Date Ranges</label>
-                                <div id="reportrange" class="px-2 py-2 text-muted">
-                                    <i class="fe fe-calendar fe-16 mx-2"></i>
-                                    <span class="small"></span>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <button type="button" class="btn btn-sm"><span
-                                        class="fe fe-refresh-ccw fe-12 text-muted"></span></button>
-                                <button type="button" class="btn btn-sm"><span
-                                        class="fe fe-filter fe-12 text-muted"></span></button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
                 <!-- charts-->
                 <div class="row my-4">
                     <div class="col-md-12">
