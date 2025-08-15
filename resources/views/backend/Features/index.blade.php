@@ -1,8 +1,8 @@
 @php
-    $git_count_Services = App\Models\Service::all();
+    $git_count_Features = App\Models\Feature::all();
 @endphp
 @extends('backend.master')
-@section('title', __('keywords.services'))
+@section('title', __('keywords.features'))
 
 @section('content')
 
@@ -11,11 +11,12 @@
             <div class="col-12">
                 <div class="col ml-auto mb-3">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between mb-3">
-                        <h2 class="h5 page-title">{{ __('keywords.services') }}</h2>
+                        <h2 class="h5 page-title">{{ __('keywords.features') }}</h2>
 
                         <div class="page-title-right">
-                            <a href="{{ route('admin.services.create') }}" class="btn btn-primary"><span
-                                    class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new') }}</a>
+                            <a href="{{ route('admin.features.create') }}" class="btn btn-primary">
+                                <span class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new') }}
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -27,11 +28,10 @@
                                     <div class="form-row">
                                         <div class="form-group col-auto">
                                             <h5 class="mb-0 mr-auto">
-                                                Service list
+                                                Feature list
                                                 <span class="mx-3 circle circle-sm bg-primary">
                                                     <i
-                                                        class="h5 fe fe-16  text-white mb-0">{{ count($git_count_Services) }}</i>
-                                                    {{-- <i class="h5 fe fe-16  text-white mb-0">{{ count($Services) }}</i> --}}
+                                                        class="h5 fe fe-16 text-white mb-0">{{ count($git_count_Features) }}</i>
                                                 </span>
                                             </h5>
                                         </div>
@@ -47,9 +47,8 @@
                                 </div>
                             </div>
                         </div>
-                        @if (session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                        @endif
+
+                        {{-- جدول الخدمات --}}
                         <table class="table table-hover">
                             <thead>
                                 <tr>
@@ -61,55 +60,35 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (count($Services) > 0)
-                                    @foreach ($Services as $key => $Service)
+                                @if (count($Features) > 0)
+                                    @foreach ($Features as $key => $Feature)
                                         <tr>
-                                            <td>{{ $Services->firstItem() + $loop->index }}</td>
-                                            <td>{{ $Service->title }}</td>
-                                            <td>{{ $Service->description }}</td>
+                                            <td>{{ $Features->firstItem() + $loop->index }}</td>
+                                            <td>{{ $Feature->title }}</td>
+                                            <td>{{ $Feature->description }}</td>
                                             <td>
-                                                <i class="fe {{ $Service->icon }} fa-2x"></i>
+                                                <i class="fe {{ $Feature->icon }} fa-2x"></i>
                                             </td>
                                             <td>
-                                                <a href="{{ route('admin.services.edit', ['service' => $Service]) }}"
+                                                <a href="{{ route('admin.features.edit', ['feature' => $Feature]) }}"
                                                     class="btn btn-success btn-sm ">
                                                     <i class="fe fe-edit fa-2x"></i>
                                                 </a>
-                                                <a href="{{ route('admin.services.show', ['service' => $Service]) }}"
+                                                <a href="{{ route('admin.features.show', ['feature' => $Feature]) }}"
                                                     class="btn btn-primary btn-sm ">
                                                     <i class="fe fe-eye fa-2x"></i>
                                                 </a>
-                                                {{-- <a href="#" class="btn btn-danger btn-sm ml-1 ">
-                                                    <i class="fe fe-trash-2 fa-2x"></i>
-                                                </a> --}}
-                                                {{-- <form
-                                                    action="{{ route('admin.services.update', ['service' => $Service]) }}"
-                                                    method="post" class="d-inline-flex">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm ml-1"
-                                                        onclick="confirmDelete()">
-                                                        <i class="fe fe-trash-2 fa-2x"></i>
-                                                    </button>
-
-                                                </form> --}}
                                                 <form
-                                                    action="{{ route('admin.services.update', ['service' => $Service]) }}"
+                                                    action="{{ route('admin.features.destroy', ['feature' => $Feature]) }}"
                                                     method="post" class="d-inline-flex"
-                                                    id="deleteForm-{{ $Service->id }}">
+                                                    id="deleteForm-{{ $Feature->id }}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm ml-1"
-                                                        onclick="confirmDelete({{ $Service->id }})">
+                                                    <button type="button" class="btn btn-danger btn-sm ml-1"
+                                                        onclick="confirmDelete({{ $Feature->id }})">
                                                         <i class="fe fe-trash-2 fa-2x"></i>
                                                     </button>
-
                                                 </form>
-
-                                                {{-- <a href="#" class="btn btn-danger btn-sm ml-1 ">
-                                                    <i class="fe fe-trash-2 fa-2x"></i>
-                                                </a> --}}
-
                                             </td>
                                         </tr>
                                     @endforeach
@@ -119,33 +98,48 @@
                                             <div class="alert alert-danger">{{ __('keywords.no_records_found') }}</div>
                                         </td>
                                     </tr>
-
                                 @endif
                             </tbody>
                         </table>
-                        {{ $Services->render('pagination::bootstrap-5') }}
+
+                        {{ $Features->render('pagination::bootstrap-5') }}
                     </div>
                 </div>
-            </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-    </div> <!-- .container-fluid -->
+            </div>
+        </div>
+    </div>
+
+    {{-- SweetAlert2 --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        // function confirmDelete(id) {
-        //     alert("hbfsd");
-        // }
-        // function confirmDelete(id) {
-        //     alert("your id is " + id);
-        // }
-        // function confirmDelete(id) {
-        //     if (confirm("Are you Sure Want to delete this record ?")) {
-        //         alert("confirm");
-        //     }
-        // }
+        // تأكيد الحذف
         function confirmDelete(id) {
-            if (confirm("Are you Sure Want to delete this record ?")) {
-                document.getElemetById('deleteForm-' + id).submit();
-            }
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cencel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteForm-' + id).submit();
+                }
+            });
         }
+
+        // عرض رسالة النجاح بعد الحذف
+        @if (session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'تم بنجاح!',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'حسناً'
+            });
+        @endif
     </script>
+
 @endsection

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\backend\FeatureController;
 use App\Http\Controllers\backend\ServiceController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -41,6 +42,10 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         // =================================== SERVICES
         Route::controller(ServiceController::class)->group(function () {
             Route::resource('services', ServiceController::class);
+        });
+        // =================================== Feature
+        Route::controller(FeatureController::class)->group(function () {
+            Route::resource('features', FeatureController::class);
         });
     });
 

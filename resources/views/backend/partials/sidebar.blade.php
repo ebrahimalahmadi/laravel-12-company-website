@@ -25,14 +25,14 @@
                     </a>
                 </li>
             </ul>
-            <p class="text-muted nav-heading mt-4 mb-1">
+
+            {{-- <p class="text-muted nav-heading mt-4 mb-1">
                 <span>{{ __('keywords.Services_Setup') }}</span>
             </p>
             <ul class="navbar-nav flex-fill w-100 mb-2">
                 <li class="nav-item dropdown">
                     <a href="#ui-elements" data-toggle="collapse" aria-expanded="false"
                         class="dropdown-toggle nav-link">
-                        {{-- <i class="fe fe-box fe-16"></i> --}}
                         <i class="fe fe-codesandbox fe-20"></i>
                         <span class="ml-3 item-text">{{ __('keywords.services') }}</span>
                     </a>
@@ -56,90 +56,112 @@
                                     class="ml-1 item-text">Icons</span></a>
                         </li>
                     </ul>
+                </li> --}}
+
+            <p class="text-muted nav-heading mt-4 mb-1">
+                <span>{{ __('keywords.components') }}</span>
+            </p>
+
+            <ul class="navbar-nav flex-fill w-100 mb-2">
+                <li class="nav-item w-100">
+                    <a class="nav-link" href="{{ route('admin.services.index') }}">
+                        <i class="fe fe-home fe-16"></i>
+                        <span class="ml-3 item-text">{{ __('keywords.services') }}</span>
+                    </a>
                 </li>
+            </ul>
+
+            <ul class="navbar-nav flex-fill w-100 mb-2">
+                <li class="nav-item w-100">
+                    <a class="nav-link" href="{{ route('admin.features.index') }}">
+                        <i class="fe fe-home fe-16"></i>
+                        <span class="ml-3 item-text">{{ __('keywords.features') }}</span>
+                    </a>
+                </li>
+            </ul>
 
 
-                <p class="text-muted nav-heading mt-4 mb-1">
-                    <span>Extra</span>
-                </p>
-                <ul class="navbar-nav flex-fill w-100 mb-2">
-                    <li class="nav-item dropdown">
-                        <a href="#pages" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-                            <i class="fe fe-file fe-16"></i>
-                            <span class="ml-3 item-text">Pages</span>
-                        </a>
-                        <ul class="collapse list-unstyled pl-4 w-100 w-100" id="pages">
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-orders.html">
-                                    <span class="ml-1 item-text">Orders</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-timeline.html">
-                                    <span class="ml-1 item-text">Timeline</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-invoice.html">
-                                    <span class="ml-1 item-text">Invoice</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-404.html">
-                                    <span class="ml-1 item-text">Page 404</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-500.html">
-                                    <span class="ml-1 item-text">Page 500</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./page-blank.html">
-                                    <span class="ml-1 item-text">Blank</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a href="#auth" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-                            <i class="fe fe-shield fe-16"></i>
-                            <span class="ml-3 item-text">Authentication</span>
-                        </a>
-                        <ul class="collapse list-unstyled pl-4 w-100" id="auth">
-                            <a class="nav-link pl-3" href="./auth-login.html"><span class="ml-1">Login 1</span></a>
-                            <a class="nav-link pl-3" href="./auth-login-half.html"><span class="ml-1">Login
-                                    2</span></a>
-                            <a class="nav-link pl-3" href="./auth-register.html"><span
-                                    class="ml-1">Register</span></a>
-                            <a class="nav-link pl-3" href="./auth-resetpw.html"><span class="ml-1">Reset
-                                    Password</span></a>
-                            <a class="nav-link pl-3" href="./auth-confirm.html"><span class="ml-1">Confirm
-                                    Password</span></a>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a href="#layouts" data-toggle="collapse" aria-expanded="false"
-                            class="dropdown-toggle nav-link">
-                            <i class="fe fe-layout fe-16"></i>
-                            <span class="ml-3 item-text">Layout</span>
-                        </a>
-                        <ul class="collapse list-unstyled pl-4 w-100" id="layouts">
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./index.html"><span
-                                        class="ml-1 item-text">Default</span></a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./index-horizontal.html"><span
-                                        class="ml-1 item-text">Top
-                                        Navigation</span></a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link pl-3" href="./index-boxed.html"><span
-                                        class="ml-1 item-text">Boxed</span></a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
+
+            <p class="text-muted nav-heading mt-4 mb-1">
+                <span>Extra</span>
+            </p>
+
+            <ul class="navbar-nav flex-fill w-100 mb-2">
+                <li class="nav-item dropdown">
+                    <a href="#pages" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
+                        <i class="fe fe-file fe-16"></i>
+                        <span class="ml-3 item-text">Pages</span>
+                    </a>
+                    <ul class="collapse list-unstyled pl-4 w-100 w-100" id="pages">
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-orders.html">
+                                <span class="ml-1 item-text">Orders</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-timeline.html">
+                                <span class="ml-1 item-text">Timeline</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-invoice.html">
+                                <span class="ml-1 item-text">Invoice</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-404.html">
+                                <span class="ml-1 item-text">Page 404</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-500.html">
+                                <span class="ml-1 item-text">Page 500</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./page-blank.html">
+                                <span class="ml-1 item-text">Blank</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#auth" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
+                        <i class="fe fe-shield fe-16"></i>
+                        <span class="ml-3 item-text">Authentication</span>
+                    </a>
+                    <ul class="collapse list-unstyled pl-4 w-100" id="auth">
+                        <a class="nav-link pl-3" href="./auth-login.html"><span class="ml-1">Login 1</span></a>
+                        <a class="nav-link pl-3" href="./auth-login-half.html"><span class="ml-1">Login
+                                2</span></a>
+                        <a class="nav-link pl-3" href="./auth-register.html"><span class="ml-1">Register</span></a>
+                        <a class="nav-link pl-3" href="./auth-resetpw.html"><span class="ml-1">Reset
+                                Password</span></a>
+                        <a class="nav-link pl-3" href="./auth-confirm.html"><span class="ml-1">Confirm
+                                Password</span></a>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#layouts" data-toggle="collapse" aria-expanded="false"
+                        class="dropdown-toggle nav-link">
+                        <i class="fe fe-layout fe-16"></i>
+                        <span class="ml-3 item-text">Layout</span>
+                    </a>
+                    <ul class="collapse list-unstyled pl-4 w-100" id="layouts">
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./index.html"><span
+                                    class="ml-1 item-text">Default</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./index-horizontal.html"><span class="ml-1 item-text">Top
+                                    Navigation</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pl-3" href="./index-boxed.html"><span
+                                    class="ml-1 item-text">Boxed</span></a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </nav>
     </aside>

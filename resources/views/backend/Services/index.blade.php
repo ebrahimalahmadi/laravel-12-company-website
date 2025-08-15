@@ -143,34 +143,3 @@
     </script>
 
 @endsection
-
-
-{{-- <script>
-        // تأكيد الحذف
-        function confirmDelete(id) {
-            Swal.fire({
-                title: 'هل أنت متأكد؟',
-                text: "لن تتمكن من التراجع عن هذه العملية!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'نعم، احذف!',
-                cancelButtonText: 'إلغاء'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('deleteForm-' + id).submit();
-                }
-            });
-        }
-
-        // عرض رسالة النجاح بعد الحذف
-        @if (session('success'))
-            Swal.fire({
-                icon: 'success',
-                title: 'تم بنجاح!',
-                text: '{{ session('success') }}',
-                confirmButtonText: 'حسناً'
-            });
-        @endif
-    </script> --}}
