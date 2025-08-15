@@ -23,8 +23,5 @@ class ServiceFactory extends Factory
             // 'icon' => fake()->sentence(),
             'icon' => "fe-heart",
         ];
-        // return [
-        //     //
-        // ];
     }
 }

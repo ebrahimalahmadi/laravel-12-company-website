@@ -62,20 +62,32 @@
                 <span>{{ __('keywords.components') }}</span>
             </p>
 
+            {{-- Services --}}
             <ul class="navbar-nav flex-fill w-100 mb-2">
                 <li class="nav-item w-100">
                     <a class="nav-link" href="{{ route('admin.services.index') }}">
-                        <i class="fe fe-home fe-16"></i>
+                        <i class="fe fe-codesandbox fe-16"></i>
                         <span class="ml-3 item-text">{{ __('keywords.services') }}</span>
                     </a>
                 </li>
             </ul>
 
+            {{-- features --}}
             <ul class="navbar-nav flex-fill w-100 mb-2">
                 <li class="nav-item w-100">
                     <a class="nav-link" href="{{ route('admin.features.index') }}">
-                        <i class="fe fe-home fe-16"></i>
+                        <i class="fe fe-bookmark fe-16"></i>
                         <span class="ml-3 item-text">{{ __('keywords.features') }}</span>
+                    </a>
+                </li>
+            </ul>
+
+            {{-- messages --}}
+            <ul class="navbar-nav flex-fill w-100 mb-2">
+                <li class="nav-item w-100">
+                    <a class="nav-link" href="{{ route('admin.messages.index') }}">
+                        <i class="fe fe-message-square fe-16"></i>
+                        <span class="ml-3 item-text">{{ __('keywords.messages') }}</span>
                     </a>
                 </li>
             </ul>

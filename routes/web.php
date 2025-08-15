@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\backend\FeatureController;
+use App\Http\Controllers\backend\MessageController;
 use App\Http\Controllers\backend\ServiceController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -46,6 +47,10 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         // =================================== Feature
         Route::controller(FeatureController::class)->group(function () {
             Route::resource('features', FeatureController::class);
+        });
+        // =================================== MESSAGES module
+        Route::controller(MessageController::class)->group(function () {
+            Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
         });
     });
 
