@@ -3,6 +3,7 @@
 use App\Http\Controllers\backend\FeatureController;
 use App\Http\Controllers\backend\MessageController;
 use App\Http\Controllers\backend\ServiceController;
+use App\Http\Controllers\backend\SubscriberController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -44,7 +45,7 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         Route::controller(ServiceController::class)->group(function () {
             Route::resource('services', ServiceController::class);
         });
-        // =================================== Feature
+        // =================================== Feature module
         Route::controller(FeatureController::class)->group(function () {
             Route::resource('features', FeatureController::class);
         });
@@ -52,33 +53,18 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         Route::controller(MessageController::class)->group(function () {
             Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
         });
+        // // =================================== Subscribers module
+        Route::controller(SubscriberController::class)->group(function () {
+            Route::resource('subscribers', SubscriberController::class)->only(['index', 'destroy']);
+        });
     });
 
     require __DIR__ . '/adminAuth.php';
 });
 // ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
 
-// php artisan make:Controller frontend/HomeController
-// php artisan make:Model frontend/Service --all
-// php artisan make:Model Service --all
 
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // -=-=
-// -=-= | "js/
-// -=-= | "{{ asset('assets-frontend') }}/js/
-// -=-= | "{{ asset('assets-backend') }}/js/
-// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-
-
-// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // -=-=
-// -=-= | "./assets/
-// -=-= | "{{ asset('assets-backend') }}/./assets/
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-
-// SweetAlert
-
-// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-// -=-=  Install & configure mcamara localization  I Using version 2.3 for mcamara laravel-localization
-// -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-// {{ __('keywords.welcome') }}

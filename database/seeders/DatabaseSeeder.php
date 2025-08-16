@@ -23,7 +23,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // ServiceSeeder::class,
             // FeatureSeeder::class,
-            MessageSeeder::class,
+            // MessageSeeder::class,
+            SubscriberSeeder::class,
         ]);
     }
 }
