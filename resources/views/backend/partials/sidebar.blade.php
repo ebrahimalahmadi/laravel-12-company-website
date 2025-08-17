@@ -124,6 +124,17 @@
             </ul>
 
 
+            {{-- Settings --}}
+            <ul class="navbar-nav flex-fill w-100 mb-2">
+                <li class="nav-item w-100">
+                    <a class="nav-link" href="{{ route('admin.settings.index') }}">
+                        <i class="fe fe-settings fe-16"></i>
+                        <span class="ml-3 item-text">{{ __('keywords.settings') }}</span>
+                    </a>
+                </li>
+            </ul>
+
+
 
             <p class="text-muted nav-heading mt-4 mb-1">
                 <span>Extra</span>

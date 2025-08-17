@@ -82,4 +82,9 @@ return [
     'instagram' => 'Instagram',
     'youtube'   => 'Youtube',
     'twitter'   => 'Twitter',
+
+    'add_new_settings'  => 'Add New Settings',
+    'show_settings'     => 'Show Settings',
+    'edit_settings'     => 'Edit Settings',
+    'update_settings'     => 'Upadte Settings',
 ];

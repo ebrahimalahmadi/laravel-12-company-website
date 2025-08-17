@@ -4,6 +4,7 @@ use App\Http\Controllers\backend\FeatureController;
 use App\Http\Controllers\backend\MemberController;
 use App\Http\Controllers\backend\MessageController;
 use App\Http\Controllers\backend\ServiceController;
+use App\Http\Controllers\backend\SettingController;
 use App\Http\Controllers\backend\SubscriberController;
 use App\Http\Controllers\backend\TestmonialController;
 use App\Http\Controllers\frontend\HomeController;
@@ -68,6 +69,11 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         // // // =================================== Members module
         Route::controller(MemberController::class)->group(function () {
             Route::resource('members', MemberController::class);
+        });
+
+        // // // =================================== Settings module
+        Route::controller(SettingController::class)->group(function () {
+            Route::resource('settings', SettingController::class)->only(['index', 'update']);
         });
     });
 
