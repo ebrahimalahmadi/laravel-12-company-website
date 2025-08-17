@@ -25,7 +25,8 @@ class DatabaseSeeder extends Seeder
             // FeatureSeeder::class,
             // MessageSeeder::class,
             // SubscriberSeeder::class,
-            TestmonialSeeder::class,
+            // TestmonialSeeder::class,
+            MemberSeeder::class,
         ]);
     }
 }

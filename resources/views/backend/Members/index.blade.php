@@ -1,8 +1,8 @@
 @php
-    $git_count_Testmonials = App\Models\Testmonial::all();
+    $git_count_Members = App\Models\Member::all();
 @endphp
 @extends('backend.master')
-@section('title', __('keywords.testmonials'))
+@section('title', __('keywords.members'))
 
 @section('content')
 
@@ -11,11 +11,11 @@
             <div class="col-12">
                 <div class="col ml-auto mb-3">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between mb-3">
-                        <h2 class="h5 page-title">{{ __('keywords.testmonials') }}</h2>
+                        <h2 class="h5 page-title">{{ __('keywords.members') }}</h2>
 
                         <div class="page-title-right">
-                            <a href="{{ route('admin.testmonials.create') }}" class="btn btn-primary">
-                                <span class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new_testmonial') }}
+                            <a href="{{ route('admin.members.create') }}" class="btn btn-primary">
+                                <span class="fe fe-plus fe-16 mr-3"></span>{{ __('keywords.add_new_members') }}
                             </a>
                         </div>
                     </div>
@@ -28,10 +28,10 @@
                                     <div class="form-row">
                                         <div class="form-group col-auto">
                                             <h5 class="mb-0 mr-auto">
-                                                Testmonial list
+                                                Member list
                                                 <span class="mx-3 circle circle-sm bg-primary">
                                                     <i
-                                                        class="h5 fe fe-16 text-white mb-0">{{ count($git_count_Testmonials) }}</i>
+                                                        class="h5 fe fe-16 text-white mb-0">{{ count($git_count_Members) }}</i>
                                                 </span>
                                             </h5>
                                         </div>
@@ -48,31 +48,29 @@
                             </div>
                         </div>
 
-                        {{-- جدول الخدمات --}}
                         <table class="table table-hover">
                             <thead>
                                 <tr>
                                     <th width="5%">SL</th>
                                     <th>{{ __('keywords.name') }}</th>
                                     <th>{{ __('keywords.position') }}</th>
-                                    <th width="15%">{{ __('keywords.image') }}</th>
-                                    <th width="15%">{{ __('keywords.description') }}</th>
+                                    <th width="20%">{{ __('keywords.image') }}</th>
+                                    {{-- <th width="15%">{{ __('keywords.description') }}</th> --}}
                                     <th width="15%">{{ __('keywords.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (count($Testmonials) > 0)
-                                    @foreach ($Testmonials as $key => $Testmonial)
+                                @if (count($Members) > 0)
+                                    @foreach ($Members as $key => $Member)
                                         <tr>
-                                            <td>{{ $Testmonials->firstItem() + $loop->index }}</td>
-                                            <td>{{ $Testmonial->name }}</td>
-                                            <td>{{ $Testmonial->position }}</td>
-                                            {{-- <td>{{ $Testmonial->image }}</td> --}}
+                                            <td>{{ $Members->firstItem() + $loop->index }}</td>
+                                            <td>{{ $Member->name }}</td>
+                                            <td>{{ $Member->position }}</td>
+                                            {{-- <td>{{ $Member->image }}</td> --}}
                                             <td>
-                                                {{-- <img src="{{ asset("storage/testmonials/$testmonial->image") }}"
+                                                {{-- <img src="{{ asset("storage/Members/$Member->image") }}"
                                                     alt="#" width="50px"> --}}
-                                                <img class="img-fluid"
-                                                    src="{{ asset("storage/testmonials/$Testmonial->image") }}"
+                                                <img class="img-fluid" src="{{ asset("storage/Members/$Member->image") }}"
                                                     alt="#" width="70px">
                                                 {{-- <img src="{{asset('storg') }}"
                                                     alt="#" width="50px"> --}}
@@ -80,25 +78,24 @@
                                                 {{-- <img src="{{ asset('') }}" alt=""> --}}
 
                                             </td>
-                                            <td>{{ $Testmonial->description }}</td>
+                                            {{-- <td>{{ $Member->description }}</td> --}}
 
                                             <td>
-                                                <a href="{{ route('admin.testmonials.edit', ['testmonial' => $Testmonial]) }}"
+                                                <a href="{{ route('admin.members.edit', ['member' => $Member]) }}"
                                                     class="btn btn-success btn-sm ">
                                                     <i class="fe fe-edit fa-2x"></i>
                                                 </a>
-                                                <a href="{{ route('admin.testmonials.show', ['testmonial' => $Testmonial]) }}"
+                                                <a href="{{ route('admin.members.show', ['member' => $Member]) }}"
                                                     class="btn btn-primary btn-sm ">
                                                     <i class="fe fe-eye fa-2x"></i>
                                                 </a>
-                                                <form
-                                                    action="{{ route('admin.testmonials.destroy', ['testmonial' => $Testmonial]) }}"
+                                                <form action="{{ route('admin.members.destroy', ['member' => $Member]) }}"
                                                     method="post" class="d-inline-flex"
-                                                    id="deleteForm-{{ $Testmonial->id }}">
+                                                    id="deleteForm-{{ $Member->id }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-sm ml-1"
-                                                        onclick="confirmDelete({{ $Testmonial->id }})">
+                                                        onclick="confirmDelete({{ $Member->id }})">
                                                         <i class="fe fe-trash-2 fa-2x"></i>
                                                     </button>
                                                 </form>
@@ -115,7 +112,7 @@
                             </tbody>
                         </table>
 
-                        {{ $Testmonials->render('pagination::bootstrap-5') }}
+                        {{ $Members->render('pagination::bootstrap-5') }}
                     </div>
                 </div>
             </div>

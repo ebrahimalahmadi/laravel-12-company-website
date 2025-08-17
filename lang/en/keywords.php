@@ -65,6 +65,14 @@ return [
     'show_testmonial'    => 'Show Testmonial',
     'edit_testmonial'    => 'Edit Testmonial',
 
+    // Members module
+    'members'        => 'Members',
+    'position'           => 'Position',
+    'image'              => 'Image',
+    'add_new_members' => 'Add New Members',
+    'show_members'    => 'Show Members',
+    'edit_members'    => 'Edit Members',
+
     // settings module
     'settings'  => 'Settings',
     'address'   => 'Address',

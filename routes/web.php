@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\backend\FeatureController;
+use App\Http\Controllers\backend\MemberController;
 use App\Http\Controllers\backend\MessageController;
 use App\Http\Controllers\backend\ServiceController;
 use App\Http\Controllers\backend\SubscriberController;
@@ -62,6 +63,11 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         // // =================================== Testmonials module
         Route::controller(TestmonialController::class)->group(function () {
             Route::resource('testmonials', TestmonialController::class);
+        });
+
+        // // // =================================== Members module
+        Route::controller(MemberController::class)->group(function () {
+            Route::resource('members', MemberController::class);
         });
     });
 
