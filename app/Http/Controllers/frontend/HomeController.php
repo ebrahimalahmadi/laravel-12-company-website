@@ -11,15 +11,13 @@ class HomeController extends Controller
     //
     function index()
     {
-        // return view('frontend.index');
+        // $Services = Service::latest()->paginate(6);
+        // return view('frontend.index', compact('Services'));
 
 
-        // $Services = Service::findOrFail(225);
-        // $Services = Service::all();
-        // $Services = Service::paginate(6);
-        // $Services = Service::get()->orderBy('desc');
-        $Services = Service::latest()->paginate(6);
-        return view('frontend.index', compact('Services'));
+        // // <!-- I Refactoring Service Data  by using Components Pages  for show in Home page and Service Page and another page if i want -->
+
+        return view('frontend.index');
     }
 
 
