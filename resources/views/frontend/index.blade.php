@@ -108,7 +108,30 @@
                 <h2 class="mb-5">We Provide Solutions On Your Business</h2>
             </div>
             <div class="row g-4">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                @if ($Services)
+                    @foreach ($Services as $Service)
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service-item rounded h-100">
+                                <div class="d-flex justify-content-between">
+                                    <div class="service-icon">
+                                        <i class="fa {{ $Service->icon }} fa-2x"></i>
+                                    </div>
+                                    <a class="service-btn" href="">
+                                        <i class="fa fa-link fa-2x"></i>
+                                    </a>
+                                </div>
+                                <div class="p-5">
+                                    <h5 class="mb-3">{{ $Service->title }}</h5>
+                                    <span>{{ $Service->description }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                @endif
+
+
+                {{-- <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="service-item rounded h-100">
                         <div class="d-flex justify-content-between">
                             <div class="service-icon">
@@ -124,8 +147,8 @@
                                 sed stet lorem.</span>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                </div> 
+                 <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
                     <div class="service-item rounded h-100">
                         <div class="d-flex justify-content-between">
                             <div class="service-icon">
@@ -209,7 +232,7 @@
                                 sed stet lorem.</span>
                         </div>
                     </div>
-                </div>
+                </div>  --}}
             </div>
         </div>
     </div>
