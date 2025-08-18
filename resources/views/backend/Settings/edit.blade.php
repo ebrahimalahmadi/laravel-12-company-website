@@ -7,10 +7,15 @@
             <div class="col-12">
                 <h2 class="h5 page-title">{{ __('keywords.update_settings') }}</h2>
                 <div class="card shadow">
-                    <div class="card-header">
+                    {{-- <div class="card-header">
                         <strong class="card-title">Form controls</strong>
-                    </div>
+                    </div> --}}
                     <div class="card-body">
+
+                        @if (session('success'))
+                            <div class="alert alert-success">{{ session('success') }}</div>
+                        @endif
+
                         <form action="{{ route('admin.settings.update', ['setting' => $Setting]) }}" method="post"
                             enctype="multipart/form-data">
                             @method('PUT')
