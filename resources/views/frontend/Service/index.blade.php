@@ -8,13 +8,9 @@
 
 @section('content')
 
-
-
-
     <!-- Service Start -->
     <x-front-end-services-component></x-front-end-services-component>
     <!-- Service End -->
-
 
     <!-- Testimonial Start -->
 

@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreMessageRequest;
+use App\Http\Requests\StoreSubscriberRequest;
+use App\Models\Message;
 use App\Models\Service;
+use App\Models\Subscriber;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -34,5 +38,25 @@ class HomeController extends Controller
     function contact()
     {
         return view('frontend.contact.index');
+    }
+
+    /**
+     * SubscriberStore
+     */
+    public function SubscriberStore(StoreSubscriberRequest $request)
+    {
+        $data = $request->validated();
+        $Save_Data = Subscriber::create($data);
+        return back()->with('subscriber_success_msg', 'Subscribed Successfully');
+    }
+
+    /**
+     * ContactStore
+     */
+    public function contactStore(StoreMessageRequest $request)
+    {
+        $data = $request->validated();
+        Message::create($data);
+        return back()->with('success', 'Your Message sent Successfully');
     }
 }

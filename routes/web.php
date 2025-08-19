@@ -36,6 +36,12 @@ Route::group(['prefix' => 'frontend', 'as' => 'frontend.'], function () {
         Route::get('/service', 'Service')->name('service');
         Route::get('/about', 'about')->name('about');
         Route::get('/contact', 'contact')->name('contact');
+
+        // =================================== Subscribers PAGE
+        Route::post('/subscriber/store', 'SubscriberStore')->name('subscriber.store');
+
+        // =================================== CONTACT PAGE
+        Route::post('/contact/store', 'contactStore')->name('contact.store');
     });
 });
 

@@ -11,7 +11,7 @@ class StoreMessageRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,28 @@ class StoreMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'    => 'required|string',
+            'email'   => 'required|email',
+            'subject' => 'required',
+            'message' => 'required',
+        ];
+    }
+    public function attributes(): array
+    {
+        // return [
+
+        //     'name'        => __("keywords.name"),
+        //     'email'    => __("keywords.email"),
+        //     'subject'       => __("keywords.subject"),
+        //     'message' => __("keywords.message"),
+        // ];
+
+        return [
+
+            'name'     =>   "Name",
+            'email'    =>   "Email",
+            'subject'  =>   "Subject",
+            'message'  =>   "Message",
         ];
     }
 }
