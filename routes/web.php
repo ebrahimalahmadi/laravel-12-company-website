@@ -72,7 +72,7 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
             Route::resource('testmonials', TestmonialController::class);
         });
 
-        // // // =================================== Members module
+        // // // =================================== Team Members module
         Route::controller(MemberController::class)->group(function () {
             Route::resource('members', MemberController::class);
         });
@@ -92,3 +92,4 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-=
 // -=-=
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+// php artisan make:component FrontEndTeamMembersComponent

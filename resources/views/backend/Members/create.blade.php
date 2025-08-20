@@ -62,7 +62,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="facebook">{{ __('keywords.facebook') }}</label>
-                                        <input type="text" name="facebook" class="form-control"
+                                        <input type="url" name="facebook" class="form-control"
                                             placeholder="{{ __('keywords.facebook') }}" value="{{ old('facebook') }}">
                                         @error('facebook')
                                             <span class="text-danger">{{ $message }}</span>
@@ -73,7 +73,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="twitter">{{ __('keywords.twitter') }}</label>
-                                        <input type="text" name="twitter" class="form-control"
+                                        <input type="url" name="twitter" class="form-control"
                                             placeholder="{{ __('keywords.twitter') }}" value="{{ old('twitter') }}">
                                         @error('twitter')
                                             <span class="text-danger">{{ $message }}</span>
@@ -84,7 +84,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="linkedin">{{ __('keywords.linkedin') }}</label>
-                                        <input type="text" name="linkedin" class="form-control"
+                                        <input type="url" name="linkedin" class="form-control"
                                             placeholder="{{ __('keywords.linkedin') }}" value="{{ old('linkedin') }}">
                                         @error('linkedin')
                                             <span class="text-danger">{{ $message }}</span>
