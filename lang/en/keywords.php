@@ -87,4 +87,12 @@ return [
     'show_settings'     => 'Show Settings',
     'edit_settings'     => 'Edit Settings',
     'update_settings'     => 'Upadte Settings',
+
+    // companies module
+    'Companies'        => 'Companies',
+    'image'              => 'Image',
+    'add_new_Companies' => 'Add New Companies',
+    'show_Companies'    => 'Show Companies',
+    'edit_Companies'    => 'Edit Companies',
+
 ];

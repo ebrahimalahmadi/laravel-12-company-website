@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\backend\CompanyController;
 use App\Http\Controllers\backend\FeatureController;
 use App\Http\Controllers\backend\MemberController;
 use App\Http\Controllers\backend\MessageController;
@@ -81,6 +82,12 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         Route::controller(SettingController::class)->group(function () {
             Route::resource('settings', SettingController::class)->only(['index', 'update']);
         });
+
+        // // // =================================== Companies module
+        // php artisan make:model Company  --all
+        Route::controller(CompanyController::class)->group(function () {
+            Route::resource('companies', CompanyController::class);
+        });
     });
 
     require __DIR__ . '/adminAuth.php';
@@ -93,3 +100,4 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-=
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // php artisan make:component FrontEndTeamMembersComponent
+// git commit -m " Create And Display  FrontEnd Team Members Component Section in Home Page And in About Page "
