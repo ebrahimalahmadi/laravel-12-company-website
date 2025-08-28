@@ -7,9 +7,12 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\Testmonial;
 use App\Http\Requests\StoreTestmonialRequest;
 use App\Http\Requests\UpdateTestmonialRequest;
+use App\Traits\ImageUploadTrait;
 
 class TestmonialController extends Controller
 {
+    use ImageUploadTrait;
+
     /**
      * Display a listing of the resource.
      */
@@ -37,14 +40,9 @@ class TestmonialController extends Controller
         //
         $data = $request->validated();
         // image uploading 
-        // 1- get image
-        $image = $request->image;
-        // 2- change it's current name
-        $newImageName = time() . '-' . $image->getClientOriginalName();
-        // 3- move image to my project
-        $image->storeAs('testmonials', $newImageName, 'public');
-        // 4- save new name to database record
-        $data['image'] = $newImageName;
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->uploadImage($request->file('image'), 'testmonials');
+        }
         Testmonial::create($data);
         return to_route('admin.testmonials.index')->with('success', __('keywords.created_successfully'));
     }
@@ -76,17 +74,7 @@ class TestmonialController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            // image uploading 
-            // 0- delete old image
-            Storage::delete("public/testmonials/$testmonial->image");
-            // 1- get image
-            $image = $request->image;
-            // 2- change it's current name
-            $newImageName = time() . '-' . $image->getClientOriginalName();
-            // 3- move image to my project
-            $image->storeAs('testmonials', $newImageName, 'public');
-            // 4- save new name to database record
-            $data['image'] = $newImageName;
+            $data['image'] = $this->updateImage($request->file('image'), $testmonial->image, 'testmonials');
         }
 
         $testmonial->update($data);
@@ -99,7 +87,7 @@ class TestmonialController extends Controller
     public function destroy(Testmonial $testmonial)
     {
         //
-        Storage::delete("public/testmonials/$testmonial->image");
+        $this->deleteImage($testmonial->image, 'testmonials');
         $testmonial->delete();
         return to_route('admin.testmonials.index')->with('success', __('keywords.deleted_successfully'));
     }

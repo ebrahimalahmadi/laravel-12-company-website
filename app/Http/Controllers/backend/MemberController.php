@@ -6,10 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Member;
 use App\Http\Requests\StoreMemberRequest;
 use App\Http\Requests\UpdateMemberRequest;
+use App\Traits\ImageUploadTrait;
 use Illuminate\Support\Facades\Storage;
 
 class MemberController extends Controller
 {
+
+    use ImageUploadTrait;
+
+
     /**
      * Display a listing of the resource.
      */
@@ -32,20 +37,34 @@ class MemberController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+    // public function store(StoreMemberRequest $request)
+    // {
+    //     //
+    //     //
+    //     $data = $request->validated();
+    //     // image uploading 
+    //     // 1- get image
+    //     $image = $request->image;
+    //     // 2- change it's current name
+    //     $newImageName = time() . '-' . $image->getClientOriginalName();
+    //     // 3- move image to my project
+    //     $image->storeAs('members', $newImageName, 'public');
+    //     // 4- save new name to database record
+    //     $data['image'] = $newImageName;
+    //     Member::create($data);
+    //     return to_route('admin.members.index')->with('success', __('keywords.created_successfully'));
+    // }
+
     public function store(StoreMemberRequest $request)
     {
         //
         //
         $data = $request->validated();
         // image uploading 
-        // 1- get image
-        $image = $request->image;
-        // 2- change it's current name
-        $newImageName = time() . '-' . $image->getClientOriginalName();
-        // 3- move image to my project
-        $image->storeAs('members', $newImageName, 'public');
-        // 4- save new name to database record
-        $data['image'] = $newImageName;
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->uploadImage($request->file('image'), 'members');
+        }
+
         Member::create($data);
         return to_route('admin.members.index')->with('success', __('keywords.created_successfully'));
     }
@@ -78,17 +97,7 @@ class MemberController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            // image uploading 
-            // 0- delete old image
-            Storage::delete("public/members/$member->image");
-            // 1- get image
-            $image = $request->image;
-            // 2- change it's current name
-            $newImageName = time() . '-' . $image->getClientOriginalName();
-            // 3- move image to my project
-            $image->storeAs('members', $newImageName, 'public');
-            // 4- save new name to database record
-            $data['image'] = $newImageName;
+            $data['image'] = $this->updateImage($request->file('image'), $member->image, 'members');
         }
 
         $member->update($data);
@@ -98,22 +107,11 @@ class MemberController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    // public function destroy(Member $member)
-    // {
-    //     //
-    //     Storage::delete("public/members/$member->image");
-    //     $member->delete();
-    //     return to_route('admin.members.index')->with('success', __('keywords.deleted_successfully'));
-    // }
-
     public function destroy(Member $member)
     {
         //
-        if ($member->image && Storage::exists($member->image)) {
-            Storage::delete($member->image);
-        }
+        $this->deleteImage($member->image, 'members');
 
-        // Storage::delete("public/members/$member->image");
         $member->delete();
         return to_route('admin.members.index')->with('success', __('keywords.deleted_successfully'));
     }

@@ -27,52 +27,116 @@ Route::middleware('auth')->group(function () {
 });
 
 
-// ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-==
+// ---=-=-=-=-=-=-=-=-=-=-=-=-=-=-== Back-End Routing
 Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])->group(function () {
     Route::middleware(['admin.auth'])->group(function () {
+
         Route::view('/', 'backend.index')->name('index');
 
-        // =================================== SERVICES
+        // //  =================================== SERVICES module
         Route::controller(ServiceController::class)->group(function () {
-            Route::resource('services', ServiceController::class);
+
+            Route::group(['as' => 'services.'], function () {
+                // =================================== SERVICES
+                Route::get('services', 'index')->name('index');
+                Route::get('services/create', 'create')->name('create');
+                Route::post('services', 'store')->name('store');
+                Route::get('services/{service}', 'show')->name('show');
+                Route::get('services/{service}/edit', 'edit')->name('edit');
+                Route::put('services/{service}', 'update')->name('update');
+                Route::delete('services/{service}', 'destroy')->name('destroy');
+            });
         });
+
+
         // =================================== Feature module
         Route::controller(FeatureController::class)->group(function () {
-            Route::resource('features', FeatureController::class);
+            Route::group(['as' => 'features.'], function () {
+                // =================================== FEATURES
+                Route::get('features', 'index')->name('index');
+                Route::get('features/create', 'create')->name('create');
+                Route::post('features', 'store')->name('store');
+                Route::get('features/{feature}', 'show')->name('show');
+                Route::get('features/{feature}/edit', 'edit')->name('edit');
+                Route::put('features/{feature}', 'update')->name('update');
+                Route::delete('features/{feature}', 'destroy')->name('destroy');
+            });
         });
+
+
         // =================================== MESSAGES module
         Route::controller(MessageController::class)->group(function () {
-            Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
+            Route::group(['as' => 'messages.'], function () {
+                // =================================== MESSAGES (only: index, show, destroy)
+                Route::get('messages', 'index')->name('index');
+                Route::get('messages/{message}', 'show')->name('show');
+                Route::delete('messages/{message}', 'destroy')->name('destroy');
+            });
         });
+
+
         // =================================== Subscribers module
         Route::controller(SubscriberController::class)->group(function () {
-            Route::resource('subscribers', SubscriberController::class)->only(['index', 'destroy']);
+            Route::group(['as' => 'subscribers.'], function () {
+                // =================================== SUBSCRIBERS (only: index, destroy)
+                Route::get('subscribers', 'index')->name('index');
+                Route::delete('subscribers/{subscriber}', 'destroy')->name('destroy');
+            });
         });
 
         // // =================================== Testmonials module
         Route::controller(TestmonialController::class)->group(function () {
-            Route::resource('testmonials', TestmonialController::class);
+
+            Route::group(['as' => 'testmonials.'], function () {
+                // =================================== TESTIMONIALS
+                Route::get('testmonials', 'index')->name('index');
+                Route::get('testmonials/create', 'create')->name('create');
+                Route::post('testmonials', 'store')->name('store');
+                Route::get('testmonials/{testmonial}', 'show')->name('show');
+                Route::get('testmonials/{testmonial}/edit', 'edit')->name('edit');
+                Route::put('testmonials/{testmonial}', 'update')->name('update');
+                Route::delete('testmonials/{testmonial}', 'destroy')->name('destroy');
+            });
         });
+
 
         // // // =================================== Team Members module
         Route::controller(MemberController::class)->group(function () {
-            Route::resource('members', MemberController::class);
+            Route::group(['as' => 'members.'], function () {
+                // =================================== TEAM MEMBERS
+                Route::get('members', 'index')->name('index');
+                Route::get('members/create', 'create')->name('create');
+                Route::post('members', 'store')->name('store');
+                Route::get('members/{member}', 'show')->name('show');
+                Route::get('members/{member}/edit', 'edit')->name('edit');
+                Route::put('members/{member}', 'update')->name('update');
+                Route::delete('members/{member}', 'destroy')->name('destroy');
+            });
         });
+
 
         // // // =================================== Settings module
         Route::controller(SettingController::class)->group(function () {
-            Route::resource('settings', SettingController::class)->only(['index', 'update']);
+
+            Route::group(['as' => 'settings.'], function () {
+                // =================================== SETTINGS (only: index, update)
+                Route::get('settings', 'index')->name('index');
+                Route::put('settings/{setting}', 'update')->name('update');
+            });
         });
-
-        // // // // =================================== Companies module
-        // Route::controller(CompanyController::class)->group(function () {
-        //     Route::resource('companies', CompanyController::class);
-        // });
-
 
         // // // =================================== Companies module
         Route::controller(CompanyController::class)->group(function () {
-            Route::resource('companies', CompanyController::class);
+            Route::group(['as' => 'companies.'], function () {
+                // =================================== COMPANIES
+                Route::get('companies', 'index')->name('index');
+                Route::get('companies/create', 'create')->name('create');
+                Route::post('companies', 'store')->name('store');
+                Route::get('companies/{company}', 'show')->name('show');
+                Route::get('companies/{company}/edit', 'edit')->name('edit');
+                Route::put('companies/{company}', 'update')->name('update');
+                Route::delete('companies/{company}', 'destroy')->name('destroy');
+            });
         });
     });
 

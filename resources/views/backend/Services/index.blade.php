@@ -53,9 +53,9 @@
                             <thead>
                                 <tr>
                                     <th width="5%">SL</th>
-                                    <th>{{ __('keywords.title') }}</th>
+                                    <th width="20%">{{ __('keywords.title') }}</th>
                                     <th>{{ __('keywords.description') }}</th>
-                                    <th width="15%">{{ __('keywords.icon') }}</th>
+                                    <th width="10%">{{ __('keywords.icon') }}</th>
                                     <th width="15%">{{ __('keywords.actions') }}</th>
                                 </tr>
                             </thead>
@@ -65,7 +65,8 @@
                                         <tr>
                                             <td>{{ $Services->firstItem() + $loop->index }}</td>
                                             <td>{{ $Service->title }}</td>
-                                            <td>{{ $Service->description }}</td>
+                                            {{-- <td>{{ $Service->description }}</td> --}}
+                                            <td>{{ Str::limit($Service->description, 70, '.....') }}</td>
                                             <td>
                                                 <i class="fe {{ $Service->icon }} fa-2x"></i>
                                             </td>
