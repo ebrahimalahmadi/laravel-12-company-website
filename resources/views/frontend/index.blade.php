@@ -152,11 +152,11 @@
 
     <!-- Features End -->
 
-    <!-- Testimonial Start -->
+    <!-- Companies Start -->
 
     <x-front-end-companies-component></x-front-end-companies-component>
 
-    <!-- Testimonial End -->
+    <!-- Companies End -->
 
 
     <!-- Testimonial Start -->

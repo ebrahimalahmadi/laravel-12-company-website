@@ -11,7 +11,8 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <div class="navbar-nav ms-auto py-0">
-                    <a href="{{ url('frontend/') }}" class="nav-item nav-link @yield('Home-active')">Home</a>
+                    {{-- <a href="{{ url('frontend/') }}" class="nav-item nav-link @yield('Home-active')">Home</a> --}}
+                    <a href="{{ url('/') }}" class="nav-item nav-link @yield('Home-active')">Home</a>
                     <a href="{{ route('frontend.about') }}" class="nav-item nav-link @yield('About-active')">About</a>
                     <a href="{{ route('frontend.service') }}" class="nav-item nav-link @yield('Service-active')">Service</a>
                     <a href="{{ route('frontend.contact') }}" class="nav-item nav-link @yield('Contact-active')">Contact</a>
