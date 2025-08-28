@@ -8,7 +8,7 @@ use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
 use Illuminate\Support\Facades\Storage;
 
-class CompanyController extends Controller
+class CompanyController_copy2 extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -9,7 +9,7 @@ trait ImageUploadTrait
     /**
      * رفع صورة جديدة وتخزينها
      */
-    public function uploadImage($file, $folder)
+    public function uploadImage($file, $folder = 'upload')
     {
         $newImageName = time() . '-' . $file->getClientOriginalName();
         $file->storeAs($folder, $newImageName, 'public');
@@ -19,7 +19,7 @@ trait ImageUploadTrait
     /**
      * تحديث صورة (حذف القديمة + رفع الجديدة)
      */
-    public function updateImage($file, $oldImage = null, $folder)
+    public function updateImage($file, $oldImage = null, $folder = 'upload')
     {
         // حذف القديمة إذا موجودة
         if ($oldImage && Storage::disk('public')->exists("$folder/$oldImage")) {
@@ -33,7 +33,7 @@ trait ImageUploadTrait
     /**
      * حذف صورة فقط
      */
-    public function deleteImage($oldImage, $folder)
+    public function deleteImage($oldImage, $folder = 'upload')
     {
         if ($oldImage && Storage::disk('public')->exists("$folder/$oldImage")) {
             Storage::disk('public')->delete("$folder/$oldImage");
@@ -57,8 +57,8 @@ trait ImageUploadTrait
 // public function deleteImage($oldImage, $folder = 'Companies')
 
 
-// لاحظ إن المتغيّر $folder عنده قيمة افتراضية "Companies".
-// يعني إذا ما مررت شي → يحفظ داخل مجلد Companies.
+// لاحظ إن المتغيّر $folder عنده قيمة افتراضية "upload".
+// يعني إذا ما مررت شي → يحفظ داخل مجلد upload.
 // لكن تقدر تمرر أي مجلد ثاني من الكنترولر.
 
 // مثال: كنترولر المنتجات

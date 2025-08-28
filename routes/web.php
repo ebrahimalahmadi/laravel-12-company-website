@@ -84,7 +84,6 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
         });
 
         // // // =================================== Companies module
-        // php artisan make:model Company  --all
         Route::controller(CompanyController::class)->group(function () {
             Route::resource('companies', CompanyController::class);
         });
@@ -99,5 +98,4 @@ Route::name('admin.')->prefix(LaravelLocalization::setLocale() . '/admin')->midd
 // -=-=
 // -=-=
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-// php artisan make:component FrontEndTeamMembersComponent
-// git commit -m " Create And Display  FrontEnd Team Members Component Section in Home Page And in About Page "
+// php artisan make:component FrontEndCompaniesComponent
